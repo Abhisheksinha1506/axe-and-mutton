@@ -1,12 +1,24 @@
 'use strict';
 // Axe and Mutton — browser shell, 28fps logic tick.
+// Canvas fills the window; the 960x540 logical scene letterboxes to fit.
 (function () {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  canvas.width = 960; canvas.height = 540;
   const s = SIM.create();
   const keys = {};
   let acc = 0, last = 0;
+
+  function fit() {
+    const dpr = window.devicePixelRatio || 1;
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    canvas.width = Math.max(1, Math.round(cw * dpr));
+    canvas.height = Math.max(1, Math.round(ch * dpr));
+    const scale = Math.min(cw / 960, ch / 540);
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale,
+      dpr * (cw - 960 * scale) / 2, dpr * (ch - 540 * scale) / 2);
+  }
+  fit();
+  addEventListener('resize', fit);
 
   addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
