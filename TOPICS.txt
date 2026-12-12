@@ -1,0 +1,9 @@
+2000
+browser-game
+demoscene
+dos
+platformer
+retro
+side-scroller
+html5-canvas
+javascript
