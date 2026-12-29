@@ -8,6 +8,9 @@ Axe-swinging platformer: jump spikes, grab treasure and meat, and chop baddies f
 
 **Play it:** https://axe-and-mutton.vercel.app
 
+
+![axe-and-mutton Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Two cycling levels** — hand-authored 160×11 tile maps with
